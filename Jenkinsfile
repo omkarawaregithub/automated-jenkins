@@ -24,9 +24,9 @@ pipeline {
                     echo ""
                     echo "===== Executing Maintenance Script ====="
 
-                    chmod +x system-maintenance.sh
+                    chmod +x maintenance.sh
 
-                    ./system-maintenance.sh 2>&1 | tee system-maintenance.log
+                    ./maintenance.sh 2>&1 | tee maintenance.log
                 '''
             }
         }
@@ -44,14 +44,14 @@ pipeline {
             echo "Performing cleanup..."
 
             sh '''
-                rm -f system-maintenance.log.tmp
+                rm -f maintenance.log.tmp
             '''
         }
 
         always {
             echo "Archiving maintenance log..."
 
-            archiveArtifacts artifacts: 'system-maintenance.log',
+            archiveArtifacts artifacts: 'maintenance.log',
                              allowEmptyArchive: true
 
             echo "Pipeline execution completed."
